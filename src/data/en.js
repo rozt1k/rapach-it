@@ -73,6 +73,17 @@ export default {
         lead: 'Hardware that fits your tasks and budget.',
         items: ['Configuration selection', 'Purchasing from trusted suppliers', 'Delivery, installation and setup'],
       },
+      {
+        title: 'Web development and design',
+        lead: 'Websites and design built around your tasks.',
+        items: [
+          'Websites of any complexity: landing pages, corporate sites, online stores, web apps',
+          'Website and interface design',
+          'Logos, brand identity and print design',
+          'Post-launch support: hosting, domain, updates',
+        ],
+        note: 'Space for a portfolio. Work samples coming later.',
+      },
     ],
   },
   process: {

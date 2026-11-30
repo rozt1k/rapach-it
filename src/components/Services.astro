@@ -24,7 +24,7 @@ const { list, label, note } = Astro.props;
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
           <ul>{s.items.map((item) => <li>{item}</li>)}</ul>
         </div>
-        <Placeholder label={note} />
+        <Placeholder label={s.note ?? note} />
       </article>
     ))}
   </div>
