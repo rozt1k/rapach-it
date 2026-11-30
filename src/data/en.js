@@ -19,7 +19,7 @@ export default {
     lead: 'IT infrastructure for businesses and private clients in Kyiv. Computers, networks, servers, security and hardware: one place to turn to for all of it.',
     cta: 'Send a request',
     telegram: 'Message us on Telegram',
-    markLabel: 'A corncrake sending a signal',
+    markLabel: 'A corncrake dressed as an IT technician with a crimping tool and network cable',
   },
   services: {
     eyebrow: 'SERVICES',
@@ -181,11 +181,8 @@ export default {
   },
   // Slots for material we do not have yet.
   placeholders: {
-    sketches: ['Illustration: computer', 'Illustration: network', 'Illustration: server'],
     serviceNote: 'Space for more about this service. Placeholder text.',
     price: 'Price: UAH ___ / month',
-    homeArt: 'Illustration: tech at home',
-    photo: 'Photo',
     email: 'email@domain',
   },
   panel: { label: 'Contact', call: 'Call', request: 'Request' },

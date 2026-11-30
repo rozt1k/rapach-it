@@ -1,9 +1,14 @@
 ---
-import mark from '../data/mark.json';
 import { contacts } from '../data/contacts.js';
-import Placeholder from './Placeholder.astro';
 
 const { t } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Decorative doodles: file name and intrinsic size.
+const sketches = [
+  ['computer', 1192, 1201],
+  ['network', 1673, 779],
+  ['server', 1150, 1169],
+];
 ---
 <section class="paper">
   <div class="wrap hero">
@@ -20,11 +25,10 @@ const { t } = Astro.props;
     </div>
 
     <div class="visual">
-      <svg viewBox={mark.viewBox} role="img" aria-label={t.hero.markLabel}>
-        <path d={mark.bird} fill-rule="evenodd" />
-        {mark.arcs.map((d, i) => <path class="arc" style={`--i:${i}`} d={d} />)}
-      </svg>
-      {t.placeholders.sketches.map((label, i) => <Placeholder class={`sketch sketch-${i + 1}`} label={label} />)}
+      <img class="mascot" src={`${base}/illustrations/mascot.svg`} alt={t.hero.markLabel} width="1209" height="1629" />
+      {sketches.map(([name, width, height]) => (
+        <img class={`sketch ${name}`} src={`${base}/illustrations/${name}.svg`} alt="" width={width} height={height} />
+      ))}
     </div>
   </div>
 </section>
@@ -40,7 +44,7 @@ const { t } = Astro.props;
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
     gap: 64px;
-    padding-block: 80px;
+    padding-block: 40px;
   }
   h1 {
     margin: 0;
@@ -58,32 +62,30 @@ const { t } = Astro.props;
   }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 
-  .visual { position: relative; padding: 104px 64px 72px; }
-  svg { display: block; width: 100%; max-height: 400px; fill: var(--ink); }
-  /* Slots for hand-drawn vignettes, scattered like pinned-up sketches. */
-  .visual :global(.sketch) { position: absolute; width: 150px; min-height: 84px; }
-  .visual :global(.sketch-1) { top: 0; left: -8px; transform: rotate(-4deg); }
-  .visual :global(.sketch-2) { top: -8px; right: -16px; transform: rotate(5deg); }
-  .visual :global(.sketch-3) { right: 0; bottom: -16px; transform: rotate(-3deg); }
+  /* One stage, laid out after the owner's mock-up: network on top, computer on the
+     left, server on the right, the bird between them. Everything is in percent,
+     so the composition keeps its shape at any screen width. */
+  .visual {
+    --bleed: 60px; /* the server steps past the text column, as in the mock-up */
+    position: relative;
+    /* Also limited by screen height, so the whole scene fits without scrolling. */
+    width: min(610px, 100% + 64px, max(500px, (100svh - 150px) * 1.133));
+    aspect-ratio: 845 / 746;
+    justify-self: end;
+    margin-right: calc(-1 * var(--bleed));
+  }
+  .visual img { position: absolute; height: auto; }
+  .mascot { top: 21.2%; left: 22.1%; width: 50.8%; }
+  .network { top: 0.5%; left: 9.5%; width: 40.5%; transform: rotate(3deg); }
+  .computer { top: 32%; left: 0; width: 27%; transform: rotate(-4deg); }
+  .server { top: 42.5%; right: 0; width: 30%; transform: rotate(-2deg); }
 
-  /* One moment of motion: the call travels outward from the beak. */
-  @media (prefers-reduced-motion: no-preference) {
-    .arc {
-      animation: call 0.5s ease-out both;
-      animation-delay: calc(0.5s + var(--i) * 0.22s);
-    }
-    @keyframes call {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+  /* Narrow screens have only a thin side margin to step into. */
+  @media (max-width: 1400px) {
+    .visual { --bleed: 20px; }
   }
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 40px 56px; }
-    .visual { width: 100%; max-width: 420px; justify-self: center; padding: 96px 24px 88px; }
-    svg { max-height: 320px; }
-    .visual :global(.sketch) { width: 140px; min-height: 68px; padding-inline: 8px; }
-    .visual :global(.sketch-1) { left: 0; }
-    .visual :global(.sketch-2) { right: 0; top: 8px; }
-    .visual :global(.sketch-3) { right: 0; bottom: 0; }
+    .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 40px; }
+    .visual { --bleed: 0px; width: min(100%, 480px); justify-self: center; }
   }
 </style>
