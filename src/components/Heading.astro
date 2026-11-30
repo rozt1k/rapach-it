@@ -1,6 +1,9 @@
 ---
-// title = [text before, italic accent, text after]
+// title = [first phrase, second phrase, tail]. The first non-empty phrase is
+// near-black, everything after it is gray.
 const { title, class: className } = Astro.props;
 const [before, accent, after] = title;
+const dark = before || accent;
+const light = before ? `${accent}${after}` : after;
 ---
-<h2 class={className}>{before}<em>{accent}</em>{after}</h2>
+<h2 class={className}>{dark}<span class="tone">{light}</span></h2>

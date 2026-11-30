@@ -136,6 +136,7 @@ export default {
     ],
   },
   faq: {
+    eyebrow: 'FAQ',
     title: ['', 'Questions', ' worth asking'],
     list: [
       ['Who do you work with?', 'Businesses and private clients in Kyiv.'],
@@ -147,6 +148,7 @@ export default {
     ],
   },
   form: {
+    eyebrow: 'REQUEST',
     title: ['Tell us ', 'what you need done', ''],
     notReady: 'The form is not connected yet. Please message us on Telegram or call.',
     name: 'Name',
@@ -165,6 +167,15 @@ export default {
     tagline: 'IT infrastructure for business',
     city: 'Kyiv',
     legal: 'Sole proprietor Rostyslav Rapach',
+  },
+  // Slots for material we do not have yet.
+  placeholders: {
+    sketches: ['Illustration: computer', 'Illustration: network', 'Illustration: server'],
+    serviceNote: 'Space for more about this service. Placeholder text.',
+    price: 'Price: UAH ___ / month',
+    homeArt: 'Illustration: tech at home',
+    photo: 'Photo',
+    email: 'email@domain',
   },
   panel: { label: 'Contact', call: 'Call', request: 'Request' },
 };

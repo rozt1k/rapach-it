@@ -1,0 +1,117 @@
+---
+// Side navigation + feature panel. Without JavaScript, and on phones,
+// every panel is simply listed one under another.
+import ServiceIcon from './ServiceIcon.astro';
+import Placeholder from './Placeholder.astro';
+
+const { list, label, note } = Astro.props;
+---
+<div class="platform" data-tabs>
+  <div class="side" aria-label={label}>
+    {list.map((s, i) => (
+      <button type="button" id={`service-tab-${i}`} aria-controls={`service-${i}`}>
+        <ServiceIcon index={i} />
+        <span>{s.title}</span>
+      </button>
+    ))}
+  </div>
+  <div class="panels">
+    {list.map((s, i) => (
+      <article class="feature" id={`service-${i}`}>
+        <h3>{s.title}</h3>
+        <p>{s.lead}</p>
+        <div class="window">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ul>{s.items.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <Placeholder label={note} />
+      </article>
+    ))}
+  </div>
+</div>
+
+<script>
+  const wide = window.matchMedia('(min-width: 861px)');
+
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const side = root.querySelector<HTMLElement>('.side')!;
+    const tabs = [...side.querySelectorAll('button')];
+    const panels = [...root.querySelectorAll<HTMLElement>('.feature')];
+    let current = 0;
+
+    const render = () => {
+      const on = wide.matches;
+      root.classList.toggle('ready', on);
+      side.setAttribute('role', 'tablist');
+      side.setAttribute('aria-orientation', 'vertical');
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-selected', String(i === current));
+        tab.tabIndex = i === current ? 0 : -1;
+      });
+      panels.forEach((panel, i) => {
+        panel.hidden = on && i !== current;
+        if (on) {
+          panel.setAttribute('role', 'tabpanel');
+          panel.setAttribute('aria-labelledby', tabs[i].id);
+        } else {
+          panel.removeAttribute('role');
+          panel.removeAttribute('aria-labelledby');
+        }
+      });
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => { current = i; render(); });
+      tab.addEventListener('keydown', (event) => {
+        const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
+        if (!step) return;
+        event.preventDefault();
+        current = (i + step + tabs.length) % tabs.length;
+        render();
+        tabs[current].focus();
+      });
+    });
+    wide.addEventListener('change', render);
+    render();
+  });
+</script>
+
+<style>
+  .side { display: none; }
+  .panels { display: grid; gap: 24px; }
+  .feature { padding: 24px 20px; border-radius: 12px; background: var(--ice); }
+  .feature[hidden] { display: none; }
+  .feature > p { margin: 0 0 24px; font-size: 18px; }
+  .window { margin-bottom: 16px; border: 1px solid #e0e0e0; border-radius: 8px; background: var(--canvas); }
+  .dots { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--ash); }
+  ul { margin: 0; padding: 0 20px; list-style: none; }
+  li { display: flex; gap: 12px; padding-block: 14px; color: var(--ink); }
+  li + li { border-top: 1px solid var(--mist); }
+  li::before { content: '→'; color: var(--cobalt); }
+
+  .ready { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 24px 64px; align-items: start; }
+  .ready .side { display: block; }
+  .side button {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 18px 0;
+    border: 0;
+    border-bottom: 1px solid var(--ash);
+    background: none;
+    color: var(--steel);
+    font: 400 14px/1.4 var(--font-label);
+    letter-spacing: 0.1em;
+    text-align: left;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .side button span { flex: 1; }
+  .side button :global(svg) { flex: none; }
+  .side button:hover, .side button[aria-selected='true'] { color: var(--ink); }
+  .side button[aria-selected='true']::after { content: '→'; color: var(--cobalt); }
+  .ready .feature { padding: 32px; }
+</style>

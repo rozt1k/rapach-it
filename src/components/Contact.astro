@@ -1,15 +1,19 @@
 ---
 import { contacts, formEndpoint } from '../data/contacts.js';
 import Heading from './Heading.astro';
+import Placeholder from './Placeholder.astro';
 
 const { t } = Astro.props;
-const { form, footer, panel } = t;
+const { form, footer, panel, placeholders } = t;
 const { telegram, phone, email } = contacts;
 const ready = Boolean(formEndpoint);
 const phoneText = phone.replace(/^(\+380)(\d{2})(\d{3})(\d{2})(\d{2})$/, '$1 $2 $3 $4 $5');
 ---
 <section class="wrap request" id="request">
-  <Heading title={form.title} />
+  <div>
+    <p class="eyebrow">{form.eyebrow}</p>
+    <Heading title={form.title} />
+  </div>
   <!-- Sending logic is added together with the handler (stage 5). -->
   <form>
     {!ready && (
@@ -39,7 +43,7 @@ const phoneText = phone.replace(/^(\+380)(\d{2})(\d{3})(\d{2})(\d{2})$/, '$1 $2 
   <p class="links">
     {telegram && <a href={`https://t.me/${telegram}`}>Telegram</a>}
     {phone && <a href={`tel:${phone}`}>{phoneText}</a>}
-    {email && <a href={`mailto:${email}`}>{email}</a>}
+    {email ? <a href={`mailto:${email}`}>{email}</a> : <Placeholder class="mail" label={placeholders.email} />}
   </p>
   <p>{footer.legal}<br />© 2026 RAPACH IT</p>
 </footer>
@@ -47,29 +51,30 @@ const phoneText = phone.replace(/^(\+380)(\d{2})(\d{3})(\d{2})(\d{2})$/, '$1 $2 
 <nav class="panel" aria-label={panel.label}>
   {telegram && <a href={`https://t.me/${telegram}`}>Telegram</a>}
   {phone && <a href={`tel:${phone}`}>{panel.call}</a>}
-  <a class="button" href="#request">{panel.request}</a>
+  <a class="button request-link" href="#request">{panel.request}</a>
 </nav>
 
 <style>
-  .request { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px 64px; align-items: start; padding-block: 40px 80px; }
-  .request :global(h2) { margin: 0; }
-  form { padding: 32px; border: 1px solid var(--cream); border-radius: 16px; background: var(--paper); }
-  .status { margin: 0 0 24px; padding: 12px 16px; border-radius: 16px; background: var(--lavender); color: var(--ink); font-weight: 500; }
+  .request { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 0 64px; align-items: start; padding-block: var(--section-gap); }
+  .request :global(h2) { margin-bottom: 24px; }
+  form { padding: 32px; border: 1px solid var(--ash); border-radius: 12px; }
+  .status { margin: 0 0 24px; padding: 16px; border-radius: 12px; background: var(--ice); color: var(--ink); }
+  .status a { color: var(--cobalt); }
   fieldset { display: grid; gap: 20px; min-width: 0; margin: 0; padding: 0; border: 0; }
-  label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+  label { display: grid; gap: 6px; color: var(--ink); font-size: 14px; }
   input, select, textarea {
     width: 100%;
     padding: 12px 16px;
-    border: 1px solid #cccccc;
-    border-radius: 16px;
+    border: 1px solid var(--silver);
+    border-radius: 12px;
     background: var(--canvas);
-    color: var(--charcoal);
-    font: 400 16px/1.5 var(--font-body);
+    color: var(--ink);
+    font: 400 16px/1.5 var(--font-text);
   }
   textarea { resize: vertical; }
-  button { justify-self: start; border: 0; font: 500 16px/1.6 var(--font-body); cursor: pointer; }
+  button { justify-self: start; cursor: pointer; }
   fieldset:disabled button { opacity: 0.45; cursor: not-allowed; }
-  .consent { margin: 0; font-size: 12px; }
+  .consent { margin: 0; color: var(--steel); font-size: 12px; }
 
   footer {
     display: flex;
@@ -78,31 +83,36 @@ const phoneText = phone.replace(/^(\+380)(\d{2})(\d{3})(\d{2})(\d{2})$/, '$1 $2 
     gap: 16px 40px;
     /* bottom space keeps the fixed panel off the text */
     padding-block: 32px 112px;
-    border-top: 1px solid var(--cream);
+    border-top: 1px solid var(--ash);
     font-size: 14px;
   }
   footer p { margin: 0; }
-  .links { display: flex; flex-wrap: wrap; gap: 20px; }
-  .links:empty { display: none; }
+  footer strong { color: var(--ink); }
+  .links { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 20px; }
+  .links :global(.mail) { min-height: 32px; padding-block: 4px; }
 
   .panel {
     position: fixed;
     bottom: 16px;
     left: 50%;
+    z-index: 10;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
     gap: 16px;
     padding: 6px;
-    border: 1px solid #cccccc;
-    border-radius: 100px;
-    background: var(--paper);
-    box-shadow: 0 8px 32px rgba(12, 23, 84, 0.12);
+    border: 1px solid var(--silver);
+    border-radius: 9999px;
+    background: var(--canvas);
     white-space: nowrap;
   }
-  .panel a:not(.button) { padding-left: 12px; font-size: 14px; font-weight: 500; text-decoration: none; }
-  .panel .button { padding: 8px 20px; font-size: 14px; }
+  .panel a:not(.button) { padding-left: 12px; color: var(--ink); font-size: 14px; text-decoration: none; }
+  .panel .button { padding: 9px 20px; }
 
+  /* On phones the header button is hidden, so the bottom bar takes the lime one. */
+  @media (max-width: 600px) {
+    .panel .request-link { border-color: var(--lime); background: var(--lime); color: var(--ink); }
+  }
   @media (max-width: 860px) {
     .request { grid-template-columns: 1fr; }
     form { padding: 24px 20px; }

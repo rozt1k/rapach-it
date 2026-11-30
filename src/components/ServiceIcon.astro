@@ -1,0 +1,16 @@
+---
+// 20px outlined icons, 1.5px stroke, in the same order as the services list.
+const paths = [
+  'M3 7h14v10H3zM7 7V4h6v3M3 11h14',
+  'M3 4h14v9H3zM7 17h6M10 13v4',
+  'M8 3h4v4H8zM3 13h4v4H3zM13 13h4v4h-4zM10 7v3M5 13v-3h10v3',
+  'M3 3h14v6H3zM3 11h14v6H3zM6 6h2M6 14h2',
+  'M10 2l6 2.5V10c0 4-2.5 6.5-6 8-3.5-1.5-6-4-6-8V4.5z',
+  'M6 7V3h8v4M6 14H3V7h14v7h-3M6 11h8v6H6z',
+  'M3 4h2l2 9h8l2-6H6M8 17h.01M14 17h.01',
+];
+const { index } = Astro.props;
+---
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={paths[index % paths.length]} />
+</svg>

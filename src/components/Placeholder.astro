@@ -1,0 +1,22 @@
+---
+// A visible slot for material we do not have yet. Replace it with the real thing.
+const { label, class: className } = Astro.props;
+---
+<span class:list={['placeholder', className]}>[ {label} ]</span>
+
+<style>
+  .placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px dashed var(--silver);
+    border-radius: 12px;
+    background: var(--mist);
+    color: var(--steel);
+    font: 400 12px/1.4 var(--font-label);
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+</style>
